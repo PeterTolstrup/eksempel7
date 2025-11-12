@@ -1,11 +1,13 @@
 ---
-const { variant, img, tag, text, link } = Astro.props;
+const { variant, data } = Astro.props;
 ---
 
 <article class={variant}>
-  <img src={img} />
-  <p class="tag"><a href={link}>{tag}</a></p>
-  <p>{text}</p>
+  <img src={data.img} />
+  <p class="title">{data.title}</p>
+  <a href=`/people/${data.slug}`>
+    <p>{data.name} {data.surname}</p>
+  </a>
 </article>
 
 <style>
@@ -17,7 +19,7 @@ const { variant, img, tag, text, link } = Astro.props;
     display: inline;
     line-height: 1.25rem;
   }
-  .tag {
+  .title {
     text-decoration: underline;
     font-size: smaller;
     text-transform: uppercase;

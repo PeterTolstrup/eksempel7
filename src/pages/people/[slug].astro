@@ -1,0 +1,39 @@
+---
+import PageLayout from "../../layouts/PageLayout.astro";
+
+export async function getStaticPaths() {
+  const url = "https://pmgszckuliphyxrstogv.supabase.co/rest/v1/people";
+  const key = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtZ3N6Y2t1bGlwaHl4cnN0b2d2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI4ODU0MDMsImV4cCI6MjA3ODQ2MTQwM30.Bgx9msh8KHn0ad7Haa7dw0436fUIVPqdNa_qKn23FuQ";
+
+  const options = {
+    headers: {
+      apikey: key,
+    },
+  };
+
+  const supaRequest = await fetch(url, options);
+  const supaData = await supaRequest.json();
+
+  return supaData.map((person) => {
+    return {
+      params: { slug: person.slug },
+      props: { person },
+    };
+  });
+}
+
+const { person } = Astro.props;
+
+console.log("person", person);
+---
+
+<PageLayout title=`${person.slug}`>
+  <header>
+    <h1>{person.name} {person.surname}</h1>
+    <p>{person.title}</p>
+  </header>
+  <section>
+    <img src=`${person.img}` alt=`Image of ${person.name}`>
+  </section>
+
+</PageLayout>
