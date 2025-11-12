@@ -1,0 +1,63 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import Card from "../components/Card.astro";
+
+const quoteEndpoint = "https://dummyjson.com/quotes";
+
+const quoteRequest = await fetch(quoteEndpoint);
+const quoteData = await quoteRequest.json();
+
+const postEndpoint = "https://dummyjson.com/posts";
+
+const postRequest = await fetch(postEndpoint);
+const postData = await postRequest.json();
+
+const dogEndpoint = "https://dog.ceo/api/breed/springer/images";
+
+const dogRequest = await fetch(dogEndpoint);
+const dogData = await dogRequest.json();
+
+const url = "https://pmgszckuliphyxrstogv.supabase.co/rest/v1/people";
+const key = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtZ3N6Y2t1bGlwaHl4cnN0b2d2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjI4ODU0MDMsImV4cCI6MjA3ODQ2MTQwM30.Bgx9msh8KHn0ad7Haa7dw0436fUIVPqdNa_qKn23FuQ";
+
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const supaRequest = await fetch(url, options);
+const supaData = await supaRequest.json();
+
+console.log("supaData", supaData); 
+
+---
+
+<PageLayout title="Sjette Eksempel">
+  <header>
+    <h1>Quote by {quoteData.quotes[0].author}</h1>
+    <p>
+      {quoteData.quotes[0].quote}
+    </p>
+  </header>
+  <section>
+    <h2>{quoteData.quotes[1].author} says</h2>
+    <p>
+      {quoteData.quotes[1].quote}
+    </p>
+    <p>
+      {quoteData.quotes[2].quote}
+    </p>
+  </section>
+
+  <section>
+    <h2>Kort sektion</h2>
+    <div class="grid_3_1f">
+      {
+        supaData.map((person, i) => {
+          return <Card img={person.img} tag={person.title} text={person.name} />;
+        })
+      }
+    </div>
+  </section>
+</PageLayout>
